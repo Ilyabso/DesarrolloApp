@@ -1,0 +1,2 @@
+.flt { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
+.flt input, .flt select { border:1px solid #ddd; border-radius:10px; padding:8px 10px; }

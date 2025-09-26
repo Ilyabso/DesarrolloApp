@@ -1,0 +1,7 @@
+.catm{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.catm__tags{display:flex;gap:8px;flex-wrap:wrap}
+.catm__tag{border:1px solid #ddd;padding:6px 10px;border-radius:999px;background:#fff;cursor:pointer}
+.catm__tag:hover{border-color:#0a7;color:#0a7}
+.catm__gender{display:flex;gap:8px;align-items:center}
+.catm__gender-btn{border:1px solid #ddd;padding:6px 10px;border-radius:10px;background:#fff;cursor:pointer}
+.catm__gender-label{font-weight:600;color:#666;margin-right:8px}

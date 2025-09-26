@@ -1,0 +1,5 @@
+.ftr { margin-top:28px; border-top:1px solid #eee; padding:18px 16px; background:#fafafa; }
+.ftr__cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+.ftr h4 { margin:0 0 8px; }
+.ftr a { display:block; color:#333; text-decoration:none; margin:4px 0; }
+.ftr__copy { text-align:center; margin-top:12px; color:#666; }

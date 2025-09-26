@@ -1,0 +1,4 @@
+.cat{padding:16px}
+.cat__filters{margin:8px 0;display:flex;gap:8px}
+.cat__gender button{padding:6px 10px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.cat__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}

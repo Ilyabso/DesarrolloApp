@@ -1,0 +1,19 @@
+.hdr { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #eee; z-index: 20; }
+.hdr__top { display:flex; align-items:center; gap:16px; padding:10px 16px; }
+.hdr__logo img { height:36px; }
+.hdr__nav { display:flex; align-items:center; gap:14px; }
+.hdr__link { text-decoration:none; color:#333; font-weight:500; }
+.hdr__link.active { color:#0a7; }
+
+.hdr__dropdown { position:relative; }
+.hdr__dropdown .hdr__menu {
+  position:absolute; top:100%; left:0; background:#fff; border:1px solid #eee; padding:8px; display:none;
+  min-width:220px; box-shadow:0 8px 20px rgba(0,0,0,.06);
+}
+.hdr__dropdown:hover .hdr__menu { display:block; }
+.hdr__menu a { display:block; color:#333; padding:6px 8px; text-decoration:none; }
+.hdr__menu a:hover { background:#f6f6f6; }
+
+.hdr__search { margin-left:auto; display:flex; gap:8px; }
+.hdr__search input { border:1px solid #ddd; border-radius:8px; padding:8px 10px; min-width:260px; }
+.hdr__search button { border:0; background:#0a7; color:#fff; padding:8px 12px; border-radius:8px; cursor:pointer; }
