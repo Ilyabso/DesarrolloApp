@@ -1,11 +1,84 @@
-.pcard{border:1px solid #eee;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.pcard__imgWrap{display:block;aspect-ratio:1/1;overflow:hidden;background:#fafafa}
-.pcard__imgWrap img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
-.pcard:hover .pcard__imgWrap img{transform:scale(1.03)}
-.pcard__body{padding:10px;display:flex;flex-direction:column;gap:8px}
-.pcard__title{font-weight:700;color:#222;text-decoration:none}
-.pcard__desc{color:#666;font-size:13px;height:36px;overflow:hidden}
-.pcard__meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.pcard__price{color:#0a7;font-weight:800}
-.pcard__btn{border:0;background:#0a7;color:#fff;padding:8px 10px;border-radius:10px;cursor:pointer}
-.pcard__btn.added{background:#2a9d2a}
+.pcard {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease-in-out;
+}
+.pcard:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.pcard__imgWrap {
+  display: block;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  background: #fafafa;
+}
+.pcard__imgWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .25s;
+}
+.pcard:hover .pcard__imgWrap img {
+  transform: scale(1.05);
+}
+
+.pcard__body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pcard__title {
+  font-weight: 700;
+  color: #222;
+  text-decoration: none;
+  font-size: 15px;
+}
+.pcard__title:hover {
+  text-decoration: underline;
+}
+
+.pcard__desc {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.3;
+  height: 36px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pcard__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pcard__price {
+  color: #0a7;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.pcard__btn {
+  border: 0;
+  background: #0a7;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out, transform 0.15s ease-in-out;
+}
+.pcard__btn:hover {
+  background: #089060;
+  transform: translateY(-2px);
+}
+.pcard__btn.added {
+  background: #2a9d2a;
+}

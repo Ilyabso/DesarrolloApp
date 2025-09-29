@@ -3,7 +3,14 @@
 .hdr__logo img { height:36px; }
 .hdr__nav { display:flex; align-items:center; gap:14px; }
 .hdr__link { text-decoration:none; color:#333; font-weight:500; }
-.hdr__link.active { color:#0a7; }
+.hdr__link.active {
+  /* Tus estilos de link activo */
+  font-weight: bold;
+  color: #0a7;
+}/* Quitar el círculo (pseudo-elemento por defecto de NavLink) */
+.hdr__link.active::before {
+  content: none;
+}
 
 .hdr__dropdown { position:relative; }
 .hdr__dropdown .hdr__menu {
@@ -17,3 +24,35 @@
 .hdr__search { margin-left:auto; display:flex; gap:8px; }
 .hdr__search input { border:1px solid #ddd; border-radius:8px; padding:8px 10px; min-width:260px; }
 .hdr__search button { border:0; background:#0a7; color:#fff; padding:8px 12px; border-radius:8px; cursor:pointer; }
+.hdr__link--btn {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+.hdr__link--btn:hover {
+  color: #0a7;
+}
+/* NavLink activo */
+.hdr__link.active {
+  font-weight: bold;
+  color: #0a7;
+  border-bottom: 2px solid #0a7;
+}
+
+/* Quitar el círculo por defecto */
+.hdr__link.active::before {
+  content: none !important;
+}
+/* Igual que otros links */
+.logout-link {
+  display: block;
+  padding: 6px 12px;
+  color: #c00;
+  text-decoration: none;
+}
+
+.logout-link:hover {
+  background: #f8d7da;
+  color: #900;
+}

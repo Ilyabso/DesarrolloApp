@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./ProductDetail.css";
 import { useParams } from "react-router-dom";
 import { api } from "../../api/client";
@@ -20,7 +20,7 @@ export default function ProductDetail() {
   const { id } = useParams();
   const [data, setData] = useState<DetailResponse | null>(null);
   const { add } = useCart();
-  const [main, setMain] = useState<string | undefined>(undefined);
+  const [main, setMain] = useState<string>();
   const [added, setAdded] = useState(false);
   const [rating, setRating] = useState(0);
 
@@ -46,91 +46,70 @@ export default function ProductDetail() {
     setTimeout(() => setAdded(false), 1800);
   };
 
-  const handleRate = async (val: number) => {
-    setRating(val);
-    try {
-      await api(`/reviews`, {
-        method: "POST",
-        body: JSON.stringify({
-          product_id: p.id,
-          user_id: 1,
-          rating: val,
-          comment: "",
-        }),
-      });
-    } catch {
-      // silencioso
-    }
-  };
-
   return (
     <div className="pd">
       <div className="pd__top">
+        {/* Galería */}
         <div className="pd__gallery">
-          <div className="pd__mainWrap">
-            <Zoom>
-                <img
-                    src={main || p.thumbnail}
-                    alt={p.name}
-                    className="pd__mainImg"
-                />
-            </Zoom>
-          </div>
           <div className="pd__thumbs">
             {[p.thumbnail, ...(data.images || []).map((i) => i.url)].map(
               (u, i) => (
-                <img key={i} src={u} alt={`thumb-${i}`} onClick={() => setMain(u)} />
+                <img
+                  key={i}
+                  src={u}
+                  alt={`thumb-${i}`}
+                  className={`pd__thumb ${main === u ? "active" : ""}`}
+                  onClick={() => setMain(u)}
+                />
               )
             )}
           </div>
+          <div className="pd__mainWrap">
+            <Zoom>
+              <img src={main || p.thumbnail} alt={p.name} className="pd__mainImg" />
+            </Zoom>
+          </div>
         </div>
 
+        {/* Info */}
         <div className="pd__info">
-          <h1>{p.name}</h1>
+          <h1 className="pd__title">{p.name}</h1>
 
-          <div className="pd__field">
-            <span className="pd__label">Precio:</span>
-            <span className="pd__value">S/ {Number(p.price).toFixed(2)}</span>
+          <div className="pd__price">S/ {Number(p.price).toFixed(2)}</div>
+
+          <div className="pd__rating">
+            <Stars value={rating} />
+            <span className="pd__ratingVal">{rating.toFixed(1)} / 5</span>
           </div>
 
-          <div className="pd__field">
-            <span className="pd__label">Valoración:</span>
-            <Stars value={rating} onRate={handleRate} />
-          </div>
+          <p className="pd__desc">{p.description}</p>
 
-          <div className="pd__field">
-            <span className="pd__label">Descripción:</span>
-            <p className="pd__value">{p.description}</p>
-          </div>
+          <button
+            className={`pd__buy ${added ? "added" : ""}`}
+            onClick={handleAdd}
+          >
+            {added ? "Añadido ✓" : "Añadir al carrito"}
+          </button>
 
-          <div className="pd__actions">
-            <button
-              className={`pd__buy ${added ? "added" : ""}`}
-              onClick={handleAdd}
-            >
-              {added ? "Añadido ✓" : "Añadir al carrito"}
-            </button>
-          </div>
-
-          <div className="pd__delivery">
-            Envío: 2–5 días • Costo según distrito
-          </div>
+          <div className="pd__delivery">Envío: 2–5 días • Costo según distrito</div>
         </div>
       </div>
 
-      <h3>Productos relacionados</h3>
+      {/* Relacionados */}
+      <h3 className="pd__subtitle">Productos relacionados</h3>
       <div className="pd__related">
         {data.related.map((r) => (
           <ProductCard key={r.id} {...r} />
         ))}
       </div>
 
-      <h3>Valoraciones</h3>
+      {/* Reseñas */}
+      <h3 className="pd__subtitle">Valoraciones</h3>
       <div className="pd__reviews">
         {data.reviews.map((rv) => (
           <div key={rv.id} className="pd__review">
-            <div>
-              <strong>{rv.user_name}</strong> — <span>⭐ {rv.rating}</span>
+            <div className="pd__reviewHead">
+              <strong>{rv.user_name}</strong> — ⭐ {rv.rating}
             </div>
             <p>{rv.comment}</p>
           </div>

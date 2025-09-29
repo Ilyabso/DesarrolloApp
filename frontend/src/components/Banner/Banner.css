@@ -1,3 +1,88 @@
-.bnr { width:100%; overflow:hidden; margin:16px 0; }
-.bnr__slide { height:220px; border-radius:16px; background:linear-gradient(90deg,#0a7,#09c);
-  color:#fff; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:700; }
+.bnr {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.bnr__slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: all 0.8s ease-in-out;
+}
+
+.bnr__slide.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+/* Burbujas animadas */
+.bnr__bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+.bubble {
+  position: absolute;
+  bottom: -50px;
+  width: 25px;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  animation: rise 12s linear infinite;
+}
+.bubble:nth-child(1) { left: 10%; width: 20px; height: 20px; animation-duration: 10s; }
+.bubble:nth-child(2) { left: 25%; width: 30px; height: 30px; animation-duration: 12s; }
+.bubble:nth-child(3) { left: 40%; width: 15px; height: 15px; animation-duration: 9s; }
+.bubble:nth-child(4) { left: 55%; width: 35px; height: 35px; animation-duration: 14s; }
+.bubble:nth-child(5) { left: 70%; width: 18px; height: 18px; animation-duration: 11s; }
+.bubble:nth-child(6) { left: 85%; width: 28px; height: 28px; animation-duration: 13s; }
+.bubble:nth-child(7) { left: 95%; width: 22px; height: 22px; animation-duration: 15s; }
+.bubble:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-duration: 16s; }
+
+@keyframes rise {
+  0% { transform: translateY(0) scale(1); opacity: 0.6; }
+  50% { opacity: 0.3; }
+  100% { transform: translateY(-300px) scale(1.2); opacity: 0; }
+}
+
+.bnr h2 {
+  z-index: 1;
+  text-align: center;
+  padding: 0 20px;
+  line-height: 1.3;
+}
+
+/* Dots */
+.bnr__dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+.bnr__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #fff7;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.bnr__dot.active {
+  background: #fff;
+}

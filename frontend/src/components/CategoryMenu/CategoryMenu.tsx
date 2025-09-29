@@ -1,8 +1,10 @@
-import React from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import "./CategoryMenu.css";
-import { useNavigate } from "react-router-dom";
 
-const tags = [
+type Tag = { id: string; label: string };
+
+const tags: Tag[] = [
+  { id: "all", label: "Todo" },
   { id: "computadoras", label: "Computadoras" },
   { id: "audio", label: "Audio/Video" },
   { id: "consolas", label: "Consolas" },
@@ -22,15 +24,37 @@ const tags = [
 
 export default function CategoryMenu() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Leemos el query param ?q= o mostramos "Todo" por defecto
+  const params = new URLSearchParams(location.search);
+  const current = params.get("q") ?? "Todo";
+
+  const handleClick = (label: string) => {
+    if (label === "Todo") {
+      navigate("/categoria/0");
+    } else {
+      navigate(`/categoria/0?q=${encodeURIComponent(label)}`);
+    }
+  };
+
   return (
-    <div className="catm">
+    <nav className="catm" aria-label="Categorías de productos">
       <div className="catm__tags">
-        {tags.map(t => (
-          <button key={t.id} onClick={() => navigate(`/categoria/0?q=${encodeURIComponent(t.label)}`)} className="catm__tag">
-            {t.label}
-          </button>
-        ))}
+        {tags.map((t) => {
+          const isActive = current === t.label;
+          return (
+            <button
+              key={t.id}
+              onClick={() => handleClick(t.label)}
+              className={`catm__tag ${isActive ? "active" : ""}`}
+              aria-current={isActive ? "page" : undefined}
+            >
+              {t.label}
+            </button>
+          );
+        })}
       </div>
-    </div>
+    </nav>
   );
 }
